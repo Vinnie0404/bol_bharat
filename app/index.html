@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b5d57">
+  <title>Bol Bharo – बोलकर फ़ॉर्म भरिए</title>
+  <meta name="description" content="Fill bank forms by speaking, in Hindi, Marathi or English.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="logo">🎙️ <span>बोल भरो</span> <small>Bol Bharo</small></div>
+    <div class="top-right">
+      <label class="demo"><input type="checkbox" id="demoToggle"> <span data-i="demoMode">Demo mode (type answers)</span></label>
+      <button id="btnLang" class="chip" hidden></button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main>
+    <!-- 1. Language -->
+    <section id="screen-lang" class="screen">
+      <h1 class="center">अपनी भाषा चुनिए<br><span>तुमची भाषा निवडा · Choose your language</span></h1>
+      <div class="lang-grid">
+        <button class="btn lang" data-lang="hi">हिन्दी</button>
+        <button class="btn lang" data-lang="mr">मराठी</button>
+        <button class="btn lang" data-lang="en">English</button>
+      </div>
+      <ul class="status">
+        <li id="statusVoice"></li>
+        <li id="statusLLM"></li>
+      </ul>
+    </section>
+
+    <!-- 2. Choose form -->
+    <section id="screen-form" class="screen" hidden>
+      <h1 id="formTitle" class="center"></h1>
+      <div id="formCards" class="cards"></div>
+      <p id="formBubble" class="bubble small"></p>
+      <button id="micBtnForm" class="mic" data-state="idle" aria-label="microphone">🎤</button>
+      <div id="micStateForm" class="mic-state"></div>
+      <p id="transcriptForm" class="transcript"></p>
+    </section>
+
+    <!-- 3. Ask one field at a time -->
+    <section id="screen-talk" class="screen" hidden>
+      <div class="progress"><div id="progressFill"></div></div>
+      <div id="stepLabel" class="step"></div>
+      <div class="prompt">
+        <div id="promptIcon" class="big-ico"></div>
+        <h1 id="bubble" class="bubble"></h1>
+        <p id="promptHint" class="hint"></p>
+      </div>
+
+      <div id="confirmRow" hidden>
+        <div id="confirmValue" class="confirm-value"></div>
+        <div class="yn">
+          <button id="btnYes" class="btn yes" data-i="yes">Yes</button>
+          <button id="btnNo" class="btn no" data-i="no">No</button>
+        </div>
+      </div>
+
+      <div id="chips" class="chips" hidden></div>
+
+      <button id="micBtn" class="mic" data-state="idle" aria-label="microphone">🎤</button>
+      <div id="micState" class="mic-state"></div>
+      <p id="transcript" class="transcript"></p>
+
+      <form id="typeBox" class="typebox" hidden>
+        <input id="typeInput" type="text" autocomplete="off" data-ip="typeHere" placeholder="Type here">
+        <button class="btn small" type="submit" data-i="send">Send</button>
+      </form>
+
+      <div class="controls">
+        <button id="btnBack" class="btn ghost" data-i="back">Back</button>
+        <button id="btnRepeat" class="btn ghost" data-i="repeat">Hear again</button>
+        <button id="btnSkip" class="btn ghost" data-i="skip" hidden>Skip</button>
+        <button id="btnHelp" class="btn ghost help" data-i="help">Help</button>
+      </div>
+    </section>
+
+    <!-- 4. Review -->
+    <section id="screen-review" class="screen" hidden>
+      <h1 id="reviewTitle" class="center"></h1>
+      <div id="reviewRows" class="rows"></div>
+      <div class="yn">
+        <button id="btnSubmit" class="btn yes" data-i="submit">Submit</button>
+        <button id="btnReviewNo" class="btn no" data-i="no">No</button>
+      </div>
+      <p id="reviewBubble" class="bubble small"></p>
+      <button id="micBtnReview" class="mic small" data-state="idle" aria-label="microphone">🎤</button>
+      <div id="micStateReview" class="mic-state"></div>
+      <p id="transcriptReview" class="transcript"></p>
+      <div class="controls">
+        <button id="btnHelpReview" class="btn ghost help" data-i="help">Help</button>
+      </div>
+    </section>
+
+    <!-- 5. Done -->
+    <section id="screen-done" class="screen" hidden>
+      <h1 id="doneTitle" class="center"></h1>
+      <div id="slip" class="slip"></div>
+      <div class="yn">
+        <button id="btnPrint" class="btn yes" data-i="print">Print / PDF</button>
+        <button id="btnAgain" class="btn ghost" data-i="startOver">New form</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="helpOverlay" class="overlay" hidden>
+    <div class="overlay-card">
+      <div class="big-ico">🙋</div>
+      <h2 id="helpTitle"></h2>
+      <button id="btnHelpContinue" class="btn yes"></button>
+    </div>
+  </div>
+
+  <footer class="foot">Bol Bharo · prototype · nothing you say is stored</footer>
+
+  <script src="config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="parsers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
