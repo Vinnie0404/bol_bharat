@@ -1,0 +1,15 @@
+services:
+  web:
+    build: .
+    ports:
+      - "${PORT:-8080}:3000"
+    environment:
+      # All optional. The app starts and works with no .env file and no keys.
+      LLM_PROVIDER: ${LLM_PROVIDER:-anthropic}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_API_URL: ${LLM_API_URL:-}
+      LLM_API_VERSION: ${LLM_API_VERSION:-}
+      LLM_ALLOW_SENSITIVE: ${LLM_ALLOW_SENSITIVE:-false}
+      APP_DEMO_MODE: ${APP_DEMO_MODE:-false}
+    restart: unless-stopped
